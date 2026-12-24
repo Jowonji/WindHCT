@@ -147,13 +147,16 @@ if __name__ == '__main__':
     setup(
         name='basicsr',
         version=get_version(),
-        description='Open Source Image and Video Super-Resolution Toolbox',
+        description='WindHCT: 5x wind speed super-resolution with BasicSR',
         long_description=readme(),
         long_description_content_type='text/markdown',
-        author='Xintao Wang',
-        author_email='xintao.wang@outlook.com',
-        keywords='computer vision, restoration, super resolution',
-        url='https://github.com/xinntao/BasicSR',
+        author='WindHCT contributors, Xintao Wang and BasicSR contributors',
+        keywords='wind speed, super-resolution, downscaling, BasicSR',
+        url='https://github.com/Jowonji/WindHCT',
+        project_urls={
+            'Paper': 'https://doi.org/10.1007/s44443-026-01070-1',
+            'Upstream BasicSR': 'https://github.com/XPixelGroup/BasicSR',
+        },
         include_package_data=True,
         packages=find_packages(exclude=('options', 'datasets', 'experiments', 'results', 'tb_logger', 'wandb')),
         classifiers=[

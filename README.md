@@ -55,6 +55,11 @@ For the grid alignment and data splits used in the study, see [Section 3 of the 
 The [WindHCT architecture](basicsr/archs/windhct_arch.py) is included. Pretrained weights are not bundled with this repository.
 Before testing, set `pretrain_network_g` in the [ERA5 → CERRA](options/ERA5toCERRA/test/WindHCT.yml) or [WIND Toolkit](options/WINDToolkit/test/WindHCT.yml) configuration to the path of your trained checkpoint.
 
+Both training configurations use exponential moving average (EMA) weights for validation.
+Testing loads `params` by default. To evaluate the EMA weights, add `param_key_g: params_ema` under
+`path` in the test YAML. Check the loading log for the selected key. If the checkpoint lacks
+`params_ema`, the loader falls back to `params` when available.
+
 ## Training
 
 ```bash
