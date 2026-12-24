@@ -1,15 +1,27 @@
 # WindHCT
 
-[paper] [arXiv] [pretrained models] — *to be added*
+Official PyTorch implementation of [**WindHCT: context and local hybrid CNN Transformer for wind speed super-resolution**](https://doi.org/10.1007/s44443-026-01070-1).
 
----
+Won-Ji Jo, Sung-Wook Park, Yeong-A Park, Hun-Je Lee, Se-Hoon Jung, and Chun-Bo Sim
 
-> **Abstract:** *WindHCT is a Transformer-based architecture for statistically downscaling low-resolution
-> wind-speed fields at 5× super-resolution. It stacks Residual Groups that fuse a window-attention Context
-> Branch with a multi-scale convolutional Local Branch through a learned gate. WindHCT is evaluated on
-> two reanalysis-to-observation downscaling tasks, ERA5→CERRA and WINDToolkit.*
+*Journal of King Saud University Computer and Information Sciences*, **38**, Article 692 · 19 August 2026
 
-<!-- teaser figure — to be added -->
+[Paper](https://link.springer.com/article/10.1007/s44443-026-01070-1) · [PDF](https://link.springer.com/content/pdf/10.1007/s44443-026-01070-1.pdf) · [Results](#results) · [BibTeX](#citation)
+
+WindHCT reconstructs a fine-grained wind-speed field from a coarse grid at **5× spatial resolution**.
+A CNN captures local variations while a Transformer models spatial context. A learned gate combines
+the two branches at each location, and coordinate attention helps preserve directional patterns.
+
+## Contents
+
+1. [Dependencies](#dependencies)
+1. [Datasets](#datasets)
+1. [Models](#models)
+1. [Training](#training)
+1. [Testing](#testing)
+1. [Results](#results)
+1. [Citation](#citation)
+1. [Acknowledgements](#acknowledgements)
 
 ---
 
@@ -26,25 +38,6 @@ pip install -r requirements.txt
 python setup.py develop
 ```
 
-## TODO
-
-- [x] ERA5 → CERRA (5×)
-- [x] WINDToolkit (5×)
-- [ ] Release pretrained model weights
-- [ ] Release paper / arXiv
-
-## Contents
-
-1. [Datasets](#datasets)
-1. [Models](#models)
-1. [Training](#training)
-1. [Testing](#testing)
-1. [Results](#results)
-1. [Citation](#citation)
-1. [Acknowledgements](#acknowledgements)
-
----
-
 ## Datasets
 
 - **ERA5 → CERRA** (5×): ERA5 reanalysis wind fields downscaled to CERRA reanalysis resolution.
@@ -55,11 +48,12 @@ The configs expect paired LR/HR numpy arrays under `datasets/ERA5toCERRA/` and `
 (`{split}_hr_norm.npy`, `{split}_lr_norm.npy`, plus a normalization `.npz`) — update the `dataroot_gt` /
 `dataroot_lq` / `norm_path` entries in the yml files if your data lives elsewhere.
 
-ERA5→CERRA data preparation notes — *to be added*.
+For the grid alignment and data splits used in the study, see [Section 3 of the paper](https://link.springer.com/article/10.1007/s44443-026-01070-1).
 
 ## Models
 
-Pretrained model weights and quantitative results — *to be added*.
+The [WindHCT architecture](basicsr/archs/windhct_arch.py) is included. Pretrained weights are not bundled with this repository.
+Before testing, set `pretrain_network_g` in the [ERA5 → CERRA](options/ERA5toCERRA/test/WindHCT.yml) or [WIND Toolkit](options/WINDToolkit/test/WindHCT.yml) configuration to the path of your trained checkpoint.
 
 ## Training
 
@@ -87,23 +81,33 @@ The output is written to `results/`.
 
 ## Results
 
-<details>
-<summary>Quantitative results (click to expand)</summary>
+The paper reports the following mean scores over three random seeds for 5× super-resolution.
+Grid sizes are shown as input → output.
 
-*Coming soon.*
+| Dataset | Grid size | RMSE ↓ (m/s) | MAE ↓ (m/s) | PSNR ↑ (dB) | SSIM ↑ |
+|---|---|---:|---:|---:|---:|
+| WIND Toolkit | 20 × 20 → 100 × 100 | 0.6650 | 0.4686 | 37.349 | 0.8802 |
+| ERA5 → CERRA | 51 × 51 → 255 × 255 | 1.0603 | 0.7876 | 29.596 | 0.8172 |
 
-</details>
-
-<details>
-<summary>Qualitative results (click to expand)</summary>
-
-*Patch-level SR and error-map comparisons — to be added.*
-
-</details>
+See [Table 2](https://link.springer.com/article/10.1007/s44443-026-01070-1#Tab2) and [Table 3](https://link.springer.com/article/10.1007/s44443-026-01070-1#Tab3) for comparisons and standard deviations.
+[Figure 8](https://link.springer.com/article/10.1007/s44443-026-01070-1#Fig8) shows sample reconstructions and absolute error maps.
 
 ## Citation
 
-*Coming soon.*
+If you use WindHCT in your research, please cite the [published article](https://doi.org/10.1007/s44443-026-01070-1).
+
+```bibtex
+@article{jo2026windhct,
+  author  = {Jo, Won-Ji and Park, Sung-Wook and Park, Yeong-A and Lee, Hun-Je and Jung, Se-Hoon and Sim, Chun-Bo},
+  title   = {{WindHCT}: context and local hybrid {CNN Transformer} for wind speed super-resolution},
+  journal = {Journal of King Saud University Computer and Information Sciences},
+  year    = {2026},
+  volume  = {38},
+  pages   = {692},
+  doi     = {10.1007/s44443-026-01070-1},
+  url     = {https://doi.org/10.1007/s44443-026-01070-1}
+}
+```
 
 ## Acknowledgements
 
