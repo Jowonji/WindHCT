@@ -8,9 +8,11 @@ Won-Ji Jo, Sung-Wook Park, Yeong-A Park, Hun-Je Lee, Se-Hoon Jung, and Chun-Bo S
 
 [Paper](https://link.springer.com/article/10.1007/s44443-026-01070-1) · [PDF](https://link.springer.com/content/pdf/10.1007/s44443-026-01070-1.pdf) · [Results](#results) · [BibTeX](#citation)
 
-WindHCT reconstructs a fine-grained wind-speed field from a coarse grid at **5× spatial resolution**.
-A CNN captures local variations while a Transformer models spatial context. A learned gate combines
-the two branches at each location, and coordinate attention helps preserve directional patterns.
+[![WindHCT architecture showing the context and local branches, adaptive fusion and upsampling](assets/windhct-architecture.png)](assets/windhct-architecture.png)
+
+<sub>[Figure 3](https://link.springer.com/article/10.1007/s44443-026-01070-1#Fig3) © 2026 Won-Ji Jo et al. · Reproduced unchanged under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).</sub>
+
+WindHCT adaptively combines local CNN features with spatial context from a Transformer for **5× wind speed super-resolution**.
 
 ## Contents
 
